@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shadow Sentence Generator</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #667eea;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f6ff;
+            border-left: 4px solid #667eea;
+            border-radius: 6px;
+        }
+
+        .output h3 {
+            margin: 0 0 8px;
+            color: #333;
+        }
+
+        .output p {
+            font-size: 16px;
+            word-break: break-word;
+            color: #444;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>🔒 Shadow Sentence Generator</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Enter Sentence</label>
+            <input type="text" name="sentence" placeholder="e.g. Django is powerful" required>
+
+            <label>Visible Character Length</label>
+            <input type="number" name="length" placeholder="e.g. 6" required>
+
+            <button type="submit">Generate Shadow</button>
+        </form>
+
+        {% if shadow_text %}
+        <div class="output">
+            <h3>✨ Shadow Output</h3>
+            <p>{{ shadow_text }}</p>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Internship Task • Django • Task-4
+        </div>
+    </div>
+
+</body>
+</html>
